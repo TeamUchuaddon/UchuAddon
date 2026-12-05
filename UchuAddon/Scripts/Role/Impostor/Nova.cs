@@ -22,6 +22,7 @@ using Color = UnityEngine.Color;
 using Image = Virial.Media.Image;
 using Vector2 = Virial.Compat.Vector2;
 using Vector3 = Virial.Compat.Vector3;
+using Mathn = Virial.Utilities.Mathn;
 
 namespace Hori.Scripts.Role.Impostor;
 
@@ -47,7 +48,7 @@ public class NovaU : DefinedSingleAbilityRoleTemplate<NovaU.Ability>, DefinedRol
     static readonly BoolConfiguration ResetKillCooldownOption = NebulaAPI.Configurations.Configuration("options.role.novaU.resetKillCooldown", true);
     public override Ability CreateAbility(GamePlayer player, int[] arguments) => new Ability(player, arguments.GetAsBool(0));
 
-    public static AssetBundle assetBundle = AssetBundle.LoadFromMemory(NebulaAPI.AddonAsset.GetResource("novaasset.bundle")!.AsStream()!.ReadBytes());
+    public static AssetBundle assetBundle = LoadNovaAsset();
 
     static internal Image IconImage = NebulaAPI.AddonAsset.GetResource("RoleIcon/Nova.png")!.AsImage(100f)!;
     Image? DefinedAssignable.IconImage => IconImage;
@@ -55,6 +56,14 @@ public class NovaU : DefinedSingleAbilityRoleTemplate<NovaU.Ability>, DefinedRol
 
     static public NovaU MyRole = new();
 
+    static private AssetBundle LoadNovaAsset()
+    {
+#if ANDROID
+		return AssetBundle.LoadFromMemory(NebulaAPI.AddonAsset.GetResource("novaasset_android.bundle")!.AsStream()!.ReadBytes());
+#else
+        return AssetBundle.LoadFromMemory(NebulaAPI.AddonAsset.GetResource("novaasset.bundle")!.AsStream()!.ReadBytes());
+#endif
+    }
 
     public class NovaBarrel : DirectionalEquipableAbility
     {

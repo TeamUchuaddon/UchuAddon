@@ -23,7 +23,11 @@ public static class APICompat
     {
         if (ab == null)
         {
+#if ANDROID
+            ab = AssetBundle.LoadFromMemory(NebulaAPI.AddonAsset.GetResource("uchuaddon_asset_android.bundle")!.AsStream()!.ReadBytes());
+#else
             ab = AssetBundle.LoadFromMemory(NebulaAPI.AddonAsset.GetResource("uchuaddon_asset.bundle")!.AsStream()!.ReadBytes());
+#endif
         }
         return ab!.LoadAsset(name + ".wav").Cast<AudioClip>();
     }
