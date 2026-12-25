@@ -24,7 +24,7 @@ namespace Hori.Scripts.Role.Impostor;
 
 public class EraserU : DefinedSingleAbilityRoleTemplate<EraserU.Ability>, HasCitation, DefinedRole,IAssignableDocument
 {
-    public EraserU() : base("EraserU", NebulaTeams.ImpostorTeam.Color, RoleCategory.ImpostorRole, NebulaTeams.ImpostorTeam, [EraseCooldown, NumOfErase, NeutralAction])
+    public EraserU() : base("eraserU", NebulaTeams.ImpostorTeam.Color, RoleCategory.ImpostorRole, NebulaTeams.ImpostorTeam, [EraseCooldown, NumOfErase, NeutralAction])
     {
         base.ConfigurationHolder!.Illustration = NebulaAPI.AddonAsset.GetResource("RoleImage/Eraser.png")!.AsImage(115f);
         ConfigurationHolder?.AddTags(AddonConfigurationTags.TagUchuAddon);

@@ -12,6 +12,7 @@
 "role.prosecutorU.ability.prosecute" : "<title>プロセキュート</title>対象のプレイヤーを強制的に追放します。<br><var>%EXILED%</var>"
 "role.prosecutorU.ability.main.exiled" : "対象がクルーメイトの場合、自身も追放されてしまいます。"
 "role.prosecutorU.ability.main.notExiled" : ""
+"role.prosecutorU.tips" : "自分自身がクルーメイトではない場合、<b>プロセキューターが要因で</b>自分自身まで追放されることはありません。"
 
 # Options
 
@@ -19,6 +20,7 @@
 "options.role.prosecutorU.numOfProsecute" : "プロセキュート使用可能回数"
 "options.role.prosecutorU.prosecuteCrewmateCheck" : "対象がクルーメイトの場合死亡する"
 "options.role.prosecutorU.canCallEmergencyMeeting" : "緊急会議ボタンの使用"
+
 # Game
 
 
@@ -31,3 +33,34 @@
 
 
 # Titles
+
+"achievement.uchuaddon.prosecutorU.common1.title" : "正してあげる"
+"achievement.uchuaddon.prosecutorU.common1.goal" : "非クルーメイトをプロセキュートで追放する。"
+"achievement.uchuaddon.prosecutorU.common1.cond" : ""
+
+"achievement.uchuaddon.prosecutorU.another1.title" : "話を聞いてくれ"
+"achievement.uchuaddon.prosecutorU.another1.goal" : "クルーメイトをプロセキュートで追放する。"
+"achievement.uchuaddon.prosecutorU.another1.cond" : ""
+"achievement.uchuaddon.prosecutorU.another1.flavor" : ""どんな強大な敵よりも、無能な味方が恐ろしい。"　―薄汚れた議事録"
+
+"achievement.uchuaddon.prosecutorU.another2.title" : "犯人はおまえだ！"
+"achievement.uchuaddon.prosecutorU.another2.goal" : "自身が発動したプロセキュートで、自分自身が追放される。"
+"achievement.uchuaddon.prosecutorU.another2.cond" : ""
+"achievement.uchuaddon.prosecutorU.another2.flavor" : ""完璧な推理だったはず。"　─不憫な裁判官"
+
+"achievement.uchuaddon.prosecutorU.another3.title" : "裁いていくぅ！"
+"achievement.uchuaddon.prosecutorU.another3.goal" : "マグロをプロセキュートで追放する。"
+"achievement.uchuaddon.prosecutorU.another3.cond" : ""
+
+"achievement.uchuaddon.prosecutorU.hard1.title" : "ジャッジメント"
+"achievement.uchuaddon.prosecutorU.hard1.goal" : "通算で5回プロセキュートで非クルーメイトを追放する。"
+"achievement.uchuaddon.prosecutorU.hard1.cond" : ""
+
+"achievement.uchuaddon.prosecutorU.hard2.title" : "はいはい死刑死刑"
+"achievement.uchuaddon.prosecutorU.hard2.goal" : "通算で100回プロセキュートで非クルーメイトを追放する。"
+"achievement.uchuaddon.prosecutorU.hard2.cond" : ""
+"achievement.uchuaddon.prosecutorU.hard2.flavor" : ""慣れたもんよ""
+
+"achievement.uchuaddon.prosecutorU.challenge1.title" : "冥府断罪"
+"achievement.uchuaddon.prosecutorU.challenge1.goal" : "全インポスターをプロセキュートで追放し、勝利する。"
+"achievement.uchuaddon.prosecutorU.challenge1.cond" : "自身のプロセキュート以外による追放が発生していないこと。"

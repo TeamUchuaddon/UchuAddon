@@ -1,42 +1,9 @@
-﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
-using Hori.Core;
-using Nebula;
-using Nebula.Behavior;
-using Nebula.Extensions;
-using Nebula.Game;
-using Nebula.Game.Statistics;
-using Nebula.Modules;
-using Nebula.Modules.ScriptComponents;
-using Nebula.Player;
-using Nebula.Roles;
-using Nebula.Roles.Crewmate;
-using Nebula.Roles.Ghost.Neutral;
-using Nebula.Utilities;
-using System;
-using System;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Collections.Generic;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq;
-using System.Text;
-using System.Text;
-using System.Threading.Tasks;
-using System.Threading.Tasks;
-using UnityEngine;
-using Virial;
-using Virial.Assignable;
-using Virial.Attributes;
-using Virial.Compat;
-using Virial.Configuration;
-using Virial.Events.Game.Meeting;
-using Virial.Events.Player;
-using Virial.Game;
-using Virial.Text;
-using static Nebula.Roles.Impostor.Cannon;
-using static UnityEngine.GraphicsBuffer;
+﻿using Hori.Scripts.Core;
+using Hori.Scripts.Role.Neutral;
+using Nebula.Roles.Complex;
+using Virial.Achievements;
+using Virial.Media;
+using Virial.Runtime;
 using Color = Virial.Color;
 using Image = Virial.Media.Image;
 using Vector2 = Virial.Compat.Vector2;
@@ -80,6 +47,65 @@ public class ProsecutorU : DefinedSingleAbilityRoleTemplate<ProsecutorU.Ability>
     }
 
     MultipleAssignmentType DefinedRole.MultipleAssignment => MultipleAssignmentType.Allowed;
+
+    static private void Preprocess(NebulaPreprocessor preprocessor)
+    {
+        preprocessor.Titles.Register(new TitleBuilder("uchuaddon", "prosecutorU.common1")
+        {
+            RelatedRole = ProsecutorU.MyRole,
+            Rank = TrophyLevel.Silver,
+            Goal = 1,
+        });
+        preprocessor.Titles.Register(new TitleBuilder("uchuaddon", "prosecutorU.another1")
+        {
+            RelatedRole = ProsecutorU.MyRole,
+            Rank = TrophyLevel.Silver,
+            Goal = 1,
+            IsSecret = true
+        });
+        preprocessor.Titles.Register(new TitleBuilder("uchuaddon", "prosecutorU.another2")
+        {
+            RelatedRole = ProsecutorU.MyRole,
+            Rank = TrophyLevel.Silver,
+            Goal = 1,
+            IsSecret = true
+        });
+        preprocessor.Titles.Register(new TitleBuilder("uchuaddon", "prosecutorU.another3")
+        {
+            RelatedRole = ProsecutorU.MyRole,
+            Rank = TrophyLevel.Silver,
+            Goal = 1,
+            IsSecret = true
+        });
+        preprocessor.Titles.Register(new TitleBuilder("uchuaddon", "prosecutorU.hard1")
+        {
+            RelatedRole = ProsecutorU.MyRole,
+            Goal = 5,
+            Rank = TrophyLevel.Gold,
+            RelatedRecord = "uchuaddon.prosecutorU.hard1"
+        });
+        preprocessor.Titles.Register(new RecordBuilder("uchuaddon", "prosecutorU.hard1")
+        {
+            Goal = 5
+        });
+        preprocessor.Titles.Register(new TitleBuilder("uchuaddon", "prosecutorU.hard2")
+        {
+            RelatedRole = ProsecutorU.MyRole,
+            Goal = 100,
+            Rank = TrophyLevel.Gold,
+            RelatedRecord = "uchuaddon.prosecutorU.hard2"
+        });
+        preprocessor.Titles.Register(new RecordBuilder("uchuaddon", "prosecutorU.hard2")
+        {
+            Goal = 100
+        });
+        preprocessor.Titles.Register(new TitleBuilder("uchuaddon", "prosecutorU.challenge1")
+        {
+            RelatedRole = ProsecutorU.MyRole,
+            Goal = 1,
+            Rank = TrophyLevel.Rainbow
+        });
+    }
 
     public class Ability : AbstractPlayerUsurpableAbility, IPlayerAbility
     {
@@ -144,7 +170,33 @@ public class ProsecutorU : DefinedSingleAbilityRoleTemplate<ProsecutorU.Ability>
                 {
                     MyPlayer.VanillaPlayer.ModMarkAsExtraVictim(null, PlayerState.Suicide, PlayerState.Suicide);
                 }
+
+                prosecutePlayers.Add(ev.Player); // 記録
+
+                if (!ev.Player.IsTrueCrewmate)
+                {
+                    AchievementUnLock.TitleUnLock("uchuaddon.prosecutorU.common1");
+                    AchievementUnLock.TitleUnLock("uchuaddon.prosecutorU.hard1");
+                    AchievementUnLock.TitleUnLock("uchuaddon.prosecutorU.hard2");
+                }
+                if (ev.Player == MyPlayer) AchievementUnLock.TitleUnLock("uchuaddon.prosecutorU.another2"); 
+                if(ev.Player.IsTrueCrewmate) AchievementUnLock.TitleUnLock("uchuaddon.prosecutorU.another1");
+                if(ev.Player.Role.Role == TunaU.MyRole || ev.Player.Modifiers.Any(m => m.Modifier == TunaModiU.MyRole)) AchievementUnLock.TitleUnLock("uchuaddon.prosecutorU.another3");
             }
+        }
+
+        private List<GamePlayer> prosecutePlayers = new List<GamePlayer>();
+
+        [Local]
+        void AchievementChallenge(GameEndEvent ev)
+        {
+            var impostors = GamePlayer.AllPlayers.Where(p => p.IsImpostor); 
+            if (!impostors.All(im => prosecutePlayers.Contains(im))) return; // インポスターがプロセキュートされてるか。
+
+            var exiledPlayers = GamePlayer.AllPlayers.Where(p => p.PlayerState == PlayerState.Exiled);
+            if (!exiledPlayers.All(p => prosecutePlayers.Contains(p))) return; // 追放されたプレイヤーが全員自身の能力によるものか
+
+            AchievementUnLock.TitleUnLock("uchuaddon.prosecutorU.challenge1");
         }
 
         static RemoteProcess RpcMeetingStateReset = new("RpcMeetingStateReset_Uchu", (_) =>

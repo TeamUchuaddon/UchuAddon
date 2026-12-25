@@ -33,7 +33,7 @@ namespace Hori.Scripts.Role.Crewmate;
 
 public class GlitchU : DefinedSingleAbilityRoleTemplate<GlitchU.Ability>, DefinedRole, IAssignableDocument
 {
-    public GlitchU() : base("GlitchU", new(100, 0, 100), RoleCategory.CrewmateRole, NebulaTeams.CrewmateTeam, 
+    public GlitchU() : base("glitchU", new(100, 0, 100), RoleCategory.CrewmateRole, NebulaTeams.CrewmateTeam, 
         [
         InstantReviveOption, BlockMeetGlitch, 
         new GroupConfiguration("options.role.GlitchU.group.ReplaceTasks", [NumOfExtraCommonTasksOption, NumOfExtraShortTasksOption, NumOfExtraLongTasksOption], UnityEngine.Color.magenta),

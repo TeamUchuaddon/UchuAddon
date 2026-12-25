@@ -1,0 +1,6 @@
+# Selfie
+
+"button.label.selfie" : "自撮り"
+"ui.action.selfie.help" : "自身の姿を透過png形式でフォルダに保存します。<br>スナイパーなどの装備されるものも合わせて撮影されます。"
+"selfie.success" : "撮影に成功しました。"
+"selfie.failure" : "撮影に失敗しました。"

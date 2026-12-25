@@ -35,7 +35,7 @@ namespace Hori.Scripts.Role.Impostor;
 
 public class SerialKillerU : DefinedSingleAbilityRoleTemplate<SerialKillerU.Ability>, DefinedRole, HasCitation, IAssignableDocument
 {
-    public SerialKillerU() : base("SerialKillerU", NebulaTeams.ImpostorTeam.Color, RoleCategory.ImpostorRole, NebulaTeams.ImpostorTeam, [SuicideCooldownOption, SerikillCooldownOption, CanUseSuicideButtonOption])
+    public SerialKillerU() : base("serialKillerU", NebulaTeams.ImpostorTeam.Color, RoleCategory.ImpostorRole, NebulaTeams.ImpostorTeam, [SuicideCooldownOption, SerikillCooldownOption, CanUseSuicideButtonOption])
     {
         ConfigurationHolder?.AddTags(AddonConfigurationTags.TagUchuAddon);
         base.ConfigurationHolder!.Illustration = NebulaAPI.AddonAsset.GetResource("RoleImage/SerialKiller.png")!.AsImage(115f);

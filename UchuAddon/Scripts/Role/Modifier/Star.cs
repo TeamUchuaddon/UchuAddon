@@ -33,7 +33,7 @@ namespace Hori.Scripts.Role.Modifier;
 
 public class StarU : DefinedAllocatableModifierTemplate, DefinedAllocatableModifier, HasCitation
 {
-    private StarU() : base("StarU", "STA", new(255, 255, 50), [RainbowStar, RainbowStarOption])
+    private StarU() : base("starU", "STA", new(255, 255, 50), [RainbowStar, RainbowStarOption])
     {
         base.ConfigurationHolder!.Illustration = NebulaAPI.AddonAsset.GetResource("RoleImage/Star.png")!.AsImage(115f);
         ConfigurationHolder?.AddTags(AddonConfigurationTags.TagUchuAddon);

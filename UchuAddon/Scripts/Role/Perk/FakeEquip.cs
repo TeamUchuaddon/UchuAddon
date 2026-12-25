@@ -79,7 +79,7 @@ internal class FakeEquipU : PerkFunctionalInstance
 
     public FakeEquipU(PerkDefinition def, PerkInstance instance) : base(def, instance)
     {
-        tracker = ObjectTrackers.ForPlayerlike(this, null, MyPlayer, p => ObjectTrackers.PlayerlikeStandardPredicate(p));
+        tracker = ObjectTrackers.ForPlayerlike(this, 2.5f, MyPlayer, p => ObjectTrackers.PlayerlikeStandardPredicate(p));
 
         cooldownTimer = NebulaAPI.Modules.Timer(this, Cooldown);
         cooldownTimer.Start(Cooldown);

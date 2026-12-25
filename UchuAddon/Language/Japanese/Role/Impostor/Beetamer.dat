@@ -1,0 +1,52 @@
+# Assignable
+
+"role.beetamerU.name" : "ビーテイマー"
+"role.beetamerU.short" : "ビー"
+"role.beetamerU.blurb" : "逢魔ヶ時の襲撃者"
+
+# Document
+
+"role.beetamerU.doc" : "蜂を従えるインポスターです。"
+"role.beetamerU.ability.title" : "固有能力 "バチアタック""
+"role.beetamerU.ability.main" : ""
+"role.beetamerU.ability.spray" : "<title>噴霧</title>蜂を刺激する香水をプレイヤーに噴霧します。"
+"role.beetamerU.ability.raid" : "<title>襲撃</title>近くの巣箱から蜂を召喚し、噴霧したプレイヤーに襲撃します。<br>蜂は対象めがけて飛んでいき、<b>誰かを</b>キルしたら消滅します。"
+"role.beetamerU.ability.honeycomb" : "<title>蜂の巣</title>マップ中に蜂の巣が出現します。<br>蜂の巣にインタラクトすることで、蜂の巣の状態を確認できます。<br>自身が噴霧されてる場合、蜂の巣は<b>スタンバイ状態</b>になり、蜂の見た目が変わります。"
+
+# Options
+
+"options.role.beetamerU.detail" : "ビーテイマーは蜂を従えるインポスターです。"
+"options.role.beetamerU.raidCooldown" : "襲撃クールダウン"
+"options.role.beetamerU.syncKillAndRaidCooldown" : "キルと襲撃クールダウンの同期"
+"options.role.beetamerU.sprayCooldown" : "噴霧クールダウン"
+"options.role.beetamerU.sprayMeetingOver" : "噴霧が会議を跨ぐ"
+"options.role.beetamerU.sprayMeetingOver.detail" : "オンの場合、会議が始まっても噴霧が消えません。"
+
+"options.role.beetamerU.group.bee" : "蜂に関する設定"
+"options.role.beetamerU.numOfHoneycomb" : "蜂の巣の最大出現数"
+"options.role.beetamerU.beeSpeed" : "蜂の襲撃速度"
+"options.role.beetamerU.blockEmergencyButtonPerTarget" : "襲撃中会議ボタンをブロック"
+"options.role.beetamerU.blockEmergencyButtonPerTarget.detail" : "襲撃されてるプレイヤーが緊急会議ボタンを押せなくなります。<br>通報は設定に関わらず可能です。"
+
+"options.role.beetamerU.rageMode" : "激昂モード"
+"options.role.beetamerU.rageMode.detail" : "オンの場合、一定時間逃げ回ると蜂が激昂し<br>スピードアップするようになります。"
+"options.role.beetamerU.rageShiftTime" : "激昂までの時間"
+"options.role.beetamerU.rageBeeSpeed" : "激昂時の加速倍率"
+
+# Game
+
+"role.beetamerU.deny" : "蜂に追われている。"
+"role.beetamerU.task.normal" : ""
+"role.beetamerU.task.stanby" : "<b>スタンバイ中</b>"
+
+# UI
+
+"button.label.beetamerU.spray" : "噴霧"
+"button.label.beetamerU.raid" : "襲撃"
+"ui.action.beetamerU.raid" : "蜂に襲撃させます。"
+
+# Stats
+
+"state.bee" : "蜂"
+
+# Titles

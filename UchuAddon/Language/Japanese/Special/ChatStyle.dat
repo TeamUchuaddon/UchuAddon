@@ -1,0 +1,13 @@
+# Header
+"options.uchu.chatStyle" : "チャットスタイルオプション"
+"options.uchu.chatStyle.detail" : "特殊な機能、チャットスタイルに関する設定です。"
+
+# Groups
+
+"options.uchu.group.chatStyle" : "チャットスタイル"
+"chatStyle.superChat" : "スーパーチャットのような見た目のチャットスタイルです。<br>入力例：「!s300 こんにちは」"
+
+# Options
+
+"options.uchu.chatStyleOption" : "チャットスタイルの有効化"
+"options.uchu.chatStyleOption.detail" : "オンの場合、特殊な見た目のチャットを送信できるようになります。"

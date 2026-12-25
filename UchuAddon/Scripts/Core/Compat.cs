@@ -12,6 +12,8 @@ using UnityEngine;
 using Virial.Assignable;
 using Virial.Attributes;
 using Virial.Media;
+using Virial.Runtime;
+using Nebula.Modules;
 
 namespace Hori.Core;
 
@@ -38,7 +40,7 @@ public static class APICompat
 /// </summary>
 public class AddonConfigurationTags
 {
-    private static Virial.Media.Image AddonTagSprite = NebulaAPI.AddonAsset.GetResource("UchuAddonTag.png").AsImage(100f);
+    internal static Virial.Media.Image AddonTagSprite = NebulaAPI.AddonAsset.GetResource("UchuAddonTag.png")!.AsImage(100f)!;
     static private GUIWidget GetTagTextWidget(string translationKey) => new NoSGUIText(Virial.Media.GUIAlignment.Left, NebulaGUIWidgetEngine.API.GetAttribute(Virial.Text.AttributeAsset.OverlayContent), new TranslateTextComponent("configuration.tag." + translationKey));
     static public ConfigurationTag TagUchuAddon { get; private set; } = new(AddonTagSprite, GetTagTextWidget("UchuAddonTag"));
 }
@@ -63,4 +65,22 @@ public class UchuTranslatable
     public static TranslatableTag PierrotDead = new("state.pierrotKill"); //ピエロ 奇術
     public static TranslatableTag Glitch = new("state.glitch"); //グリッチ
     public static TranslatableTag PriestDead = new("state.priestU"); //司祭 殉教
+    public static TranslatableTag BeetamerBee = new("state.bee"); //ビーテイマー 蜂
+
+    /*
+    static UchuTranslatable()
+    {
+        TranslatableTag[] deathCauses = [
+            ChickenVentDead, ChickenFallDead, ChickenDropDead, ChickenDoorDead, ChickenMessDead, EclipseBomb, 
+            RocketLaunch, WitchSpell, VoyagerParadox, tunaDead, PierrotDead, Glitch, BeetamerBee
+            ];
+
+        foreach (var tag in deathCauses) RegisterUchuDeadCause(tag);  
+    }
+
+    static void RegisterUchuDeadCause(TranslatableTag tag)
+    {
+        NebulaAPI.KnowledgeBase.RegisterDeathCause(tag, new TranslateTextComponent(tag.TranslateKey + ".detail"));
+    }
+    */
 }
