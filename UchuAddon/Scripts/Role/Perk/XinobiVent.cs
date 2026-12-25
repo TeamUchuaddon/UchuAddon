@@ -1,5 +1,4 @@
-﻿using Rewired.Utils.Platforms.Windows;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -39,6 +38,7 @@ internal class XinobiVentU : PerkFunctionalInstance
     public override void OnClick()
     {
         if (!canUse) return;
+        if (MyPlayer.IsDead) return;
 
         MyPlayer.GainAttribute(PlayerAttributes.InternalInvisible, 0.39f, false, 1);
         foreach (var v in ShipStatus.Instance.AllVents)
