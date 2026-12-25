@@ -51,8 +51,11 @@ public class SonarU : DefinedSingleAbilityRoleTemplate<SonarU.Ability>, DefinedR
     public SonarU() : base("sonarU", new(52, 115, 68), RoleCategory.CrewmateRole, NebulaTeams.CrewmateTeam, [NumOfPlace,PlaceCooldown,SonarRange,NoiseDuration, DeadPositionNoise, RpcBreakAntenna])
     {
         ConfigurationHolder?.AddTags(AddonConfigurationTags.TagUchuAddon);
+        // UchuGameAction.SonarAntennaPlace = new("sonarU.antennaPlace", this, isPhysicalAction: true);
+        // UchuGameAction.SonarAntennaBreak = new("sonarU.antennaBreak", this, isPhysicalAction: true);
         base.ConfigurationHolder!.Illustration = NebulaAPI.AddonAsset.GetResource("RoleImage/Sonar.png")!.AsImage(115f);
     }
+
     AbilityAssignmentStatus DefinedRole.AssignmentStatus => AbilityAssignmentStatus.CanLoadToMadmate;
 
     static private FloatConfiguration PlaceCooldown = NebulaAPI.Configurations.Configuration("options.role.sonarU.placeCooldown", (2.5f, 60f, 2.5f), 30f, FloatConfigurationDecorator.Second);
@@ -100,7 +103,9 @@ public class SonarU : DefinedSingleAbilityRoleTemplate<SonarU.Ability>, DefinedR
             RegisterInstantiater(MyTag, (args) => new SonarAntennaBreak(new Vector2(args[0], args[1])));
         }
     }
+
     static private readonly Virial.Media.Image PlaceImage = NebulaAPI.AddonAsset.GetResource("SonarPlaceButton.png")!.AsImage(115f)!;
+    static private readonly Virial.Media.Image NoiseImage = NebulaAPI.AddonAsset.GetResource("SonarNoiseIcon.png")!.AsImage(200f)!;
     static private readonly Virial.Media.Image AntennaDocument = NebulaAPI.AddonAsset.GetResource("SonarAntennaDocument.png")!.AsImage(115f)!;
     static private readonly Virial.Media.Image AntennaDocumentBreak = NebulaAPI.AddonAsset.GetResource("SonarAntennaBreakDocument.png")!.AsImage(115f)!;
     bool IAssignableDocument.HasTips => false;
@@ -117,9 +122,7 @@ public class SonarU : DefinedSingleAbilityRoleTemplate<SonarU.Ability>, DefinedR
     public class Ability : AbstractPlayerUsurpableAbility, IPlayerAbility
     {  
         int leftPlace = NumOfPlace;
-        List<Vector2> sonarPositions = new();
         List<NebulaSyncStandardObject> sonarAntennas = new();
-        Vector2 myPos = GamePlayer.LocalPlayer!.Position;
 
         int[] IPlayerAbility.AbilityArguments => [IsUsurped.AsInt()];
         public Ability(GamePlayer player, bool isUsurped) : base(player, isUsurped)
@@ -137,9 +140,9 @@ public class SonarU : DefinedSingleAbilityRoleTemplate<SonarU.Ability>, DefinedR
 
                     var obj = NebulaSyncObject.LocalInstantiate(SonarAntenna.MyTag,[pos.x, pos.y]).SyncObject as NebulaSyncStandardObject;
                     sonarAntennas.Add(obj!);
-                    sonarPositions.Add(pos);
 
                     leftPlace--;
+                    // NebulaGameManager.Instance?.RpcDoGameAction(MyPlayer, pos, UchuGameAction.SonarAntennaPlace, obj!.ObjectId);
                     PlaceButton.UpdateUsesIcon(leftPlace.ToString());
                     StatsPlace.Progress();
                     PlaceButton.StartCoolDown();
@@ -194,7 +197,19 @@ public class SonarU : DefinedSingleAbilityRoleTemplate<SonarU.Ability>, DefinedR
 
         static RemoteProcess<Vector2> RpcSonarNoise = new("RpcShowSonarNoise",(pos, _) =>
         {
-            AmongUsUtil.InstantiateNoisemakerArrow(pos, true, 310f).arrow.SetDuration(NoiseDuration);
+            var arrow = new Arrow(NoiseImage.GetSprite(), false) { IsSmallenNearPlayer = false, IsAffectedByComms = false, FixedAngle = true, OnJustPoint = true };
+            arrow.Register(arrow);
+            arrow.TargetPos = pos;
+  
+            foreach (RoleBehaviour role in RoleManager.Instance.AllRoles)
+            {
+                if (role.Role == RoleTypes.Noisemaker)
+                {
+                    SoundManager.Instance.PlaySound(role.gameObject.GetComponent<NoisemakerRole>().deathSound, false);
+                }
+            }
+
+            NebulaManager.Instance.StartCoroutine(arrow.CoWaitAndDisappear(3f).WrapToIl2Cpp());
         });
     }
 }
