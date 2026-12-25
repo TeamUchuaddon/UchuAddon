@@ -221,7 +221,7 @@ public class MoiraU : DefinedRoleTemplate, DefinedRole, IAssignableDocument, Has
         [Local]
         void OnMeetingPreEnd(MeetingPreEndEvent ev)
         {
-            if (!changeTarget1.IsDead && !changeTarget2.IsDead) ev.PushCoroutine(SwapPlayerCompletely(changeTarget1, changeTarget2));
+            ev.PushCoroutine(SwapPlayerCompletely(changeTarget1, changeTarget2));
         }
 
         [OnlyMyPlayer]
@@ -328,6 +328,53 @@ public class MoiraU : DefinedRoleTemplate, DefinedRole, IAssignableDocument, Has
 
             using (RPCRouter.CreateSection("CompleteSwap"))
             {
+                // ---------- 役職入れ替え ----------
+                p1.SetRole(role2, args2);
+                p2.SetRole(role1, args1);
+
+                PlayerExtension.SendRoleSwapping(p1, p2, role1, PlayerRoleSwapEvent.SwapType.Swap);
+                PlayerExtension.SendRoleSwapping(p2, p1, role2, PlayerRoleSwapEvent.SwapType.Swap);
+
+                // ---------- Modifier リセット ----------
+                p1.RemoveModifier(GuesserModifier.MyRole);
+                p2.RemoveModifier(GuesserModifier.MyRole);
+
+                if (guess1 != -1) p2.AddModifier(GuesserModifier.MyRole, new[] { guess1 });
+                if (guess2 != -1) p1.AddModifier(GuesserModifier.MyRole, new[] { guess2 });
+
+                if (jailer1 != jailer2)
+                {
+                    if (jailer1)
+                    {
+                        p1.RemoveModifier(Nebula.Roles.Impostor.JailerModifier.MyRole);
+                        p2.AddModifier(Nebula.Roles.Impostor.JailerModifier.MyRole, []);
+                    }
+                    else
+                    {
+                        p2.RemoveModifier(Nebula.Roles.Impostor.JailerModifier.MyRole);
+                        p1.AddModifier(Nebula.Roles.Impostor.JailerModifier.MyRole, []);
+                    }
+                }
+                if (nighty1)
+                {
+                    p1.RemoveModifier(Nebula.Roles.Modifier.Nighty.MyRole);
+                    p2.AddModifier(Nebula.Roles.Modifier.Nighty.MyRole, []);
+                }
+
+                if (nighty2)
+                {
+                    p2.RemoveModifier(Nebula.Roles.Modifier.Nighty.MyRole);
+                    p1.AddModifier(Nebula.Roles.Modifier.Nighty.MyRole, []);
+                }
+
+                new NebulaRPCInvoker(() =>
+                {
+                    p1.Unbox().UpdateTaskState();
+                    p2.Unbox().UpdateTaskState();
+                }).InvokeSingle();
+
+
+                if (left == 0) canWin = true;
                 // ---------- タスク入れ替え ----------
                 void ApplyTask(GamePlayer target, int leftTask, int leftQuota)
                 {
@@ -362,54 +409,6 @@ public class MoiraU : DefinedRoleTemplate, DefinedRole, IAssignableDocument, Has
                 ApplyTask(p1, p2LeftTask, p2LeftQuota);
                 ApplyTask(p2, p1LeftTask, p1LeftQuota);
 
-                // ---------- 役職入れ替え ----------
-                p1.SetRole(role2, args2);
-                p2.SetRole(role1, args1);
-
-                PlayerExtension.SendRoleSwapping(p1, p2, role1, PlayerRoleSwapEvent.SwapType.Swap);
-                PlayerExtension.SendRoleSwapping(p2, p1, role2, PlayerRoleSwapEvent.SwapType.Swap);
-
-                // ---------- Modifier リセット ----------
-                p1.RemoveModifier(GuesserModifier.MyRole);
-                p2.RemoveModifier(GuesserModifier.MyRole);
-
-                if (guess1 != -1) p2.AddModifier(GuesserModifier.MyRole, new[] { guess1 });
-                if (guess2 != -1) p1.AddModifier(GuesserModifier.MyRole, new[] { guess2 });
-
-                if (jailer1 != jailer2)
-                {
-                    if (jailer1)
-                    {
-                        p1.RemoveModifier(Nebula.Roles.Impostor.JailerModifier.MyRole);
-                        p2.AddModifier(Nebula.Roles.Impostor.JailerModifier.MyRole, []);
-                    }
-                    else
-                    {
-                        p2.RemoveModifier(Nebula.Roles.Impostor.JailerModifier.MyRole);
-                        p1.AddModifier(Nebula.Roles.Impostor.JailerModifier.MyRole, []);
-                    }
-                }
-
-                if (nighty1)
-                {
-                    p1.RemoveModifier(Nebula.Roles.Modifier.Nighty.MyRole);
-                    p2.AddModifier(Nebula.Roles.Modifier.Nighty.MyRole, []);
-                }
-
-                if (nighty2)
-                {
-                    p2.RemoveModifier(Nebula.Roles.Modifier.Nighty.MyRole);
-                    p1.AddModifier(Nebula.Roles.Modifier.Nighty.MyRole, []);
-                }
-
-                new NebulaRPCInvoker(() =>
-                {
-                    p1.Unbox().UpdateTaskState();
-                    p2.Unbox().UpdateTaskState();
-                }).InvokeSingle();
-
-
-                if (left == 0) canWin = true;
             }
         }
     }
