@@ -1,0 +1,61 @@
+# Assignable
+
+"role.varnishU.name" : "ヴァニッシュ"
+"role.varnishU.short" : "ヴァ"
+"role.varnishU.blurb" : "描かれた軌跡"
+
+# Document
+
+"role.varnishU.doc" : "プレイヤーをペイントし、足跡が残るようにします。"
+"role.varnishU.ability.title" : "固有能力 "滴るインク""
+"role.varnishU.ability.main" : ""
+"role.varnishU.ability.meeting" : "<title>ペイント</title>対象にインクを塗ります。<br>インクを塗られたプレイヤーは次のターン中、足跡が残るようになります。。"
+"role.varnishU.ability.interaction" : "<title>ペイント</title>対象にインクを塗ります。<br>インクを塗られたプレイヤーは次の会議まで、足跡が残るようになります。"
+
+# Options
+
+"options.role.varnishU.detail" : "ヴァニッシュはプレイヤーをペイントし、足跡が残るようにします。"
+"options.role.varnishU.varnishAction" : "ペイント方法"
+"options.role.varnishU.varnishAction.meeting" : "会議中選択"
+"options.role.varnishU.varnishAction.interaction" : "インタラクション"
+"options.role.varnishU.NumOfPaint" : "ペイント可能数"
+"options.role.varnishU.NumOfPerMeeting" : "会議ごとのペイント可能数"
+"options.role.varnishU.NumOfPaintTaskPhase" : "タスクフェイズごとのペイント可能数"
+"options.role.varnishU.paintCooldown" : "ペイントクールダウン"
+"options.role.varnishU.group.footprint" : "足跡の設定"
+"options.role.varnishU.footprintDuration" : "足跡の残存時間"
+"options.role.varnishU.footprintAwake" : "足跡を自覚可能"
+"options.role.varnishU.footprintAwake.detail" : "オフにすると、足跡が付いてることを自覚できません。"
+"options.role.varnishU.maplayer" : "マップ上に足跡を表示"
+"options.role.varnishU.maplayerPlayerColor" : "プレイヤーカラーを反映"
+"options.role.varnishU.maplayerPlayerColor.detail" : "マップ上に移る足跡にプレイヤーカラーを反映するか設定します。"
+
+# Game
+
+
+# UI
+
+"role.varnishU.hud" : "ペイント使用可能数"
+"button.label.varnishU.paint" : "塗る"
+
+# Stats
+
+
+# Titles
+
+"achievement.uchuaddon.varnishU.common1.title" : "描く軌跡"
+"achievement.uchuaddon.varnishU.common1.goal" : "通算で5回ペイントする。"
+"achievement.uchuaddon.varnishU.common1.cond" : ""
+
+"achievement.uchuaddon.varnishU.another1.title" : "べっとりとした汚れ"
+"achievement.uchuaddon.varnishU.another1.goal" : "ヴァニッシュにペイントされる。"
+"achievement.uchuaddon.varnishU.another1.cond" : ""
+
+"achievement.uchuaddon.varnishU.hard1.title" : "インクまみれ！"
+"achievement.uchuaddon.varnishU.hard1.goal" : "3人以上に同時にインクを塗る"
+"achievement.uchuaddon.varnishU.hard1.flavor" : ""後始末のことも考えて欲しい。" ―疲れ切った清掃員"
+"achievement.uchuaddon.varnishU.hard1.cond" : "そのターン中、または1会議で3人塗ること"
+
+"achievement.uchuaddon.varnishU.challenge1.title" : "血交じりのエビデンス"
+"achievement.uchuaddon.varnishU.challenge1.goal" : "自身が塗ったプレイヤーがキルした死体を10秒以内に通報し、<br>その会議で追放か推測でキラーを排除する。"
+"achievement.uchuaddon.varnishU.challenge1.cond" : "現場に足跡が残っていること。"
